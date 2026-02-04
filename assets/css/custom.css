@@ -1,0 +1,126 @@
+@charset "UTF-8";
+.child-buttons-container {
+  list-style: none;
+  margin: 0;
+  padding-left: 0 !important;
+}
+.child-buttons-container li {
+  display: inline-block;
+  margin: 0.5rem;
+  background-color: #EBEBEB;
+  border-radius: 0.25rem;
+}
+.child-buttons-container li .btn-custom {
+  font-family: var(--nav-font);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  padding: 2rem 1.5rem 1.5rem;
+  color: #000;
+  display: block;
+}
+.child-buttons-container li .btn-custom:hover {
+  background-color: rgb(255, 175.371257485, 37);
+  color: #000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar-menu ul#submenu {
+  padding: 0;
+}
+.sidebar-menu ul#submenu li {
+  margin-bottom: 0.25rem;
+}
+.sidebar-menu ul#submenu li a {
+  font-family: var(--nav-font);
+  font-size: 0.8rem;
+  font-style: normal;
+  text-transform: uppercase;
+  padding: 0.5rem 0.75rem;
+  color: #000;
+  display: block;
+  background-color: #EBEBEB;
+  border-left: 4px solid #0262A5;
+}
+.sidebar-menu ul#submenu li a:hover {
+  background-color: rgb(255, 175.371257485, 37);
+  color: #000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  border-left: 4px solid rgb(1.3892215569, 68.0718562874, 114.6107784431);
+}
+.sidebar-menu ul#submenu li a:hover::after {
+  content: " →";
+  font-weight: bold;
+  margin-left: auto;
+}
+
+.custom-logo-link {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+}
+.custom-logo-link img {
+  height: 36px;
+  width: auto;
+}
+
+.navmenu ul li:last-child .dropdown-menu {
+  right: 0;
+  left: auto;
+}
+
+.current {
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.card-img-top {
+  margin: 0.5rem;
+  width: calc(100% - 1rem) !important;
+}
+.card-img-top img {
+  height: auto;
+}
+
+hr.wp-block-separator {
+  border: none;
+  border-top: 1px solid #CCC;
+  margin: 2rem 0;
+}
+
+section .wp-block-button__link.wp-element-button, .section .wp-block-button__link.wp-element-button {
+  background-color: rgb(1.3892215569, 68.0718562874, 114.6107784431);
+  color: #FFF;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  border-radius: 0.25rem;
+}
+section .wp-block-button__link.wp-element-button:hover, .section .wp-block-button__link.wp-element-button:hover {
+  background-color: #0262A5;
+  color: #FDA614;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+section .desconto-row .card:hover, .section .desconto-row .card:hover {
+  border: 1px solid #000;
+}
+
+.blog article .btn {
+  color: #000;
+}
+
+.portrait {
+  width: auto;
+  max-height: 320px;
+}
+
+@media screen and (max-width: 1290px) {
+  .custom-logo-link img {
+    height: 20px;
+  }
+}
+@media screen and (max-width: 420px) {
+  .sidebar-menu ul#submenu {
+    display: none;
+  }
+  .child-buttons-container {
+    padding-left: 0 !important;
+  }
+}/*# sourceMappingURL=custom.css.map */

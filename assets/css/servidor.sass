@@ -1,0 +1,1896 @@
+/**
+ ** Template Name: Medicio
+ ** Template URL: https://bootstrapmade.com/medicio-free-bootstrap-theme/
+ ** Updated: Aug 07 2024 with Bootstrap v5.3.3
+ ** Author: BootstrapMade.com
+ ** License: https://bootstrapmade.com/license/
+
+/*--------------------------------------------------------------
+ *# Font & Color Variables
+ *# Help: https://bootstrapmade.com/color-system/
+ *--------------------------------------------------------------
+/* Fonts
+
+\:root
+    --default-font:"Roboto",    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"
+    --heading-font:"Raleway",    sans-serif
+    --nav-font:"Poppins",    sans-serif
+    --background-color:#ffffff
+
+    /* Background color for the entire website, including individual sections
+    --default-color:#444444
+
+    /* Default color used for the majority of the text content across the entire website
+    --heading-color:#555555
+
+    /* Color for headings, subheadings and title throughout the website
+    --accent-color:#FDA614
+
+    /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out
+    --surface-color:#ffffff
+
+    /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background.
+    --contrast-color:#ffffff
+
+    /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors.
+
+    --nav-color:#444444
+
+    /* The default color of the main navmenu links
+    --nav-hover-color:#FDA614
+
+    /* Applied to main navmenu links when they are hovered over or active
+    --nav-mobile-background-color:#ffffff
+
+    /* Used as the background color for mobile navigation menu
+    --nav-dropdown-background-color:#ffffff
+
+    /* Used as the background color for dropdown items that appear when hovering over primary navigation items
+    --nav-dropdown-color:#444444
+
+    /* Used for navigation links of the dropdown items in the navigation menu.
+    --nav-dropdown-hover-color:#FDA614
+
+    /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over.
+
+/* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website
+
+/* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options
+
+/* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme.
+
+.light-background
+    --background-color:#f7fcfc
+    --surface-color:#ffffff
+
+.dark-background
+    --background-color:#060606
+    --default-color:#ffffff
+    --heading-color:#ffffff
+    --surface-color:#252525
+    --contrast-color:#ffffff
+
+.accent-background
+    --background-color:#FDA614
+    --default-color:#ffffff
+    --heading-color:#ffffff
+    --surface-color:#FFC461
+
+/* Smooth scroll
+
+\:root
+    scroll-behavior: smooth
+
+/*--------------------------------------------------------------
+ *# General Styling & Shared Classes
+ *--------------------------------------------------------------
+
+body
+    color: var(--default-color)
+    background-color: var(--background-color)
+    font-family: var(--default-font)
+
+    a
+        color: var(--accent-color)
+        text-decoration: none
+        transition: 0.3s
+
+        &:hover
+            color: color-mix(in srgb, var(--accent-color), transparent 25%)
+            text-decoration: none
+
+/* Pulsating Play Button
+ *------------------------------
+
+.pulsating-play-btn
+    width: 94px
+    height: 94px
+    background: radial-gradient(var(--accent-color) 50%, color-mix(in srgb, var(--accent-color), transparent 75%) 52%)
+    border-radius: 50%
+    display: block
+    position: relative
+    overflow: hidden
+
+    &:before
+        content: ""
+        position: absolute
+        width: 120px
+        height: 120px
+        animation-delay: 0s
+        animation: pulsate-play-btn 2s
+        animation-direction: forwards
+        animation-iteration-count: infinite
+        animation-timing-function: steps
+        opacity: 1
+        border-radius: 50%
+        border: 5px solid color-mix(in srgb, var(--accent-color), transparent 30%)
+        top: -15%
+        left: -15%
+        background: rgba(198, 16, 0, 0)
+
+    &:after
+        content: ""
+        position: absolute
+        left: 50%
+        top: 50%
+        transform: translateX(-40%) translateY(-50%)
+        width: 0
+        height: 0
+        border-top: 10px solid transparent
+        border-bottom: 10px solid transparent
+        border-left: 15px solid #fff
+        z-index: 100
+        transition: all 400ms cubic-bezier(0.55, 0.055, 0.675, 0.19)
+
+    &:hover
+        &:before
+            content: ""
+            position: absolute
+            left: 50%
+            top: 50%
+            transform: translateX(-40%) translateY(-50%)
+            width: 0
+            height: 0
+            border: none
+            border-top: 10px solid transparent
+            border-bottom: 10px solid transparent
+            border-left: 15px solid #fff
+            z-index: 200
+            animation: none
+            border-radius: 0
+
+        &:after
+            border-left: 15px solid var(--accent-color)
+            transform: scale(20)
+
+@keyframes pulsate-play-btn
+    0%
+        transform: scale(0.6, 0.6)
+        opacity: 1
+
+    100%
+        transform: scale(1, 1)
+        opacity: 0
+
+/* PHP Email Form Messages
+ *------------------------------
+
+.php-email-form
+    .error-message
+        display: none
+        background: #df1529
+        color: #ffffff
+        text-align: left
+        padding: 15px
+        margin-bottom: 24px
+        font-weight: 600
+
+    .sent-message
+        display: none
+        color: #ffffff
+        background: #059652
+        text-align: center
+        padding: 15px
+        margin-bottom: 24px
+        font-weight: 600
+
+    .loading
+        display: none
+        background: var(--surface-color)
+        text-align: center
+        padding: 15px
+        margin-bottom: 24px
+
+        &:before
+            content: ""
+            display: inline-block
+            border-radius: 50%
+            width: 24px
+            height: 24px
+            margin: 0 10px -6px 0
+            border: 3px solid var(--accent-color)
+            border-top-color: var(--surface-color)
+            animation: php-email-form-loading 1s linear infinite
+
+@keyframes php-email-form-loading
+    0%
+        transform: rotate(0deg)
+
+    100%
+        transform: rotate(360deg)
+
+/*--------------------------------------------------------------
+ *# Global Header
+ *--------------------------------------------------------------
+
+.header
+    color: var(--default-color)
+    background-color: var(--background-color)
+    transition: all 0.5s
+    z-index: 997
+    box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1)
+
+    .topbar
+        background-color: var(--accent-color)
+        color: var(--contrast-color)
+        height: 40px
+        padding: 0
+        transition: all 0.5s
+
+    .branding
+        min-height: 60px
+        padding: 10px 0
+
+    .logo
+        line-height: 1
+
+        img
+            max-height: 36px
+            margin-right: 8px
+
+        h1
+            font-size: 30px
+            margin: 0
+            font-weight: 700
+            color: var(--heading-color)
+
+    .cta-btn
+        color: var(--contrast-color)
+        background: var(--accent-color)
+        font-size: 14px
+        padding: 8px 20px
+        margin: 0 5px 0 30px
+        border-radius: 4px
+        transition: 0.3s
+
+        &:focus
+            color: var(--contrast-color)
+            background: var(--accent-color)
+            font-size: 14px
+            padding: 8px 20px
+            margin: 0 5px 0 30px
+            border-radius: 4px
+            transition: 0.3s
+
+        &:hover, &:focus:hover
+            color: var(--contrast-color)
+            background: color-mix(in srgb, var(--accent-color), transparent 15%)
+
+/*--------------------------------------------------------------
+ *# Navigation Menu
+ *--------------------------------------------------------------
+/* Navmenu - Desktop
+@media (min-width: 1200px)
+    .navmenu
+        padding: 0
+
+        ul
+            margin: 0
+            padding: 0
+            display: flex
+            list-style: none
+            align-items: center
+
+        li
+            position: relative
+            &.menu-item-has-children
+                &>a
+                    &::after
+                        content: "\f0da"
+                        font-family: "Font Awesome 6 Free"
+                        font-weight: 900
+                        margin-left: 0.25rem
+                .sub-menu
+                    position: absolute
+                    display: none
+                    width: 240px
+                    background-color: #FFF
+                    border-radius: 0.5rem
+                    overflow: hidden
+                    top: 80%
+                    left: 18px
+                    box-shadow: 0 0 3px rgba(0, 0, 0, 0.25)
+                    li
+                      a
+                        font-size: 0.75rem
+                        padding: 0.25rem 1rem
+                        white-space: normal
+                        &:focus,
+                        &:hover
+                            background-color: var(--accent-color)
+                            color: var(--contrast-color)
+                &:hover .sub-menu
+                    display: block
+            &:last-child
+                .sub-menu
+                    right: -10px
+                    left: auto
+        a
+            color: var(--nav-color)
+            padding: 18px 15px
+            font-size: 13px
+            font-family: var(--nav-font)
+            font-weight: 500
+            text-transform: uppercase
+            display: flex
+            align-items: center
+            justify-content: space-between
+            white-space: nowrap
+            transition: 0.3s
+            &:focus
+                color: var(--nav-color)
+                padding: 18px 15px
+                font-size: 13px
+                font-family: var(--nav-font)
+                font-weight: 500
+                text-transform: uppercase
+                display: flex
+                align-items: center
+                justify-content: space-between
+                white-space: nowrap
+                transition: 0.3s
+
+            i, &:focus i
+                font-size: 12px
+                line-height: 0
+                margin-left: 5px
+                transition: 0.3s
+
+        li
+            &:last-child a
+                padding-right: 0
+
+            &:hover > a
+                color: var(--nav-hover-color)
+
+        .active
+            color: var(--nav-hover-color)
+
+            &:focus
+                color: var(--nav-hover-color)
+
+        .dropdown
+            ul
+                margin: 0
+                padding: 10px 0
+                background: var(--nav-dropdown-background-color)
+                display: block
+                position: absolute
+                visibility: hidden
+                left: 14px
+                top: 130%
+                opacity: 0
+                transition: 0.3s
+                border-radius: 4px
+                z-index: 99
+                box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1)
+
+                li
+                    min-width: 200px
+
+                a
+                    padding: 10px 20px
+                    font-size: 13px
+                    text-transform: none
+                    color: var(--nav-dropdown-color)
+
+                    i
+                        font-size: 12px
+
+                    &:hover
+                        color: var(--nav-dropdown-hover-color)
+
+                .active:hover, li:hover > a
+                    color: var(--nav-dropdown-hover-color)
+
+            &:hover > ul
+                opacity: 1
+                top: 100%
+                visibility: visible
+
+            .dropdown
+                ul
+                    top: 0
+                    left: -90%
+                    visibility: hidden
+
+                &:hover > ul
+                    opacity: 1
+                    top: 0
+                    left: -100%
+                    visibility: visible
+
+/* Navmenu - Mobile
+@media (max-width: 1199px)
+    .mobile-nav-toggle
+        color: var(--nav-color)
+        font-size: 28px
+        line-height: 0
+        margin-right: 10px
+        cursor: pointer
+        transition: color 0.3s
+
+    .navmenu
+        padding: 0
+        z-index: 9997
+
+        ul
+            display: none
+            list-style: none
+            position: absolute
+            inset: 60px 20px 20px 20px
+            padding: 10px 0
+            margin: 0
+            border-radius: 6px
+            background-color: var(--nav-mobile-background-color)
+            overflow-y: auto
+            transition: 0.3s
+            z-index: 9998
+            box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1)
+
+        a
+            color: var(--nav-dropdown-color)
+            padding: 10px 20px
+            font-family: var(--nav-font)
+            font-size: 17px
+            font-weight: 500
+            display: flex
+            align-items: center
+            justify-content: space-between
+            white-space: nowrap
+            transition: 0.3s
+
+            &:focus
+                color: var(--nav-dropdown-color)
+                padding: 10px 20px
+                font-family: var(--nav-font)
+                font-size: 17px
+                font-weight: 500
+                display: flex
+                align-items: center
+                justify-content: space-between
+                white-space: nowrap
+                transition: 0.3s
+
+            i, &:focus i
+                font-size: 12px
+                line-height: 0
+                margin-left: 5px
+                width: 30px
+                height: 30px
+                display: flex
+                align-items: center
+                justify-content: center
+                border-radius: 50%
+                transition: 0.3s
+                background-color: color-mix(in srgb, var(--accent-color), transparent 90%)
+
+            i:hover, &:focus i:hover
+                background-color: var(--accent-color)
+                color: var(--contrast-color)
+
+            &:hover
+                color: var(--nav-dropdown-hover-color)
+
+        .active
+            color: var(--nav-dropdown-hover-color)
+
+            &:focus
+                color: var(--nav-dropdown-hover-color)
+
+            i, &:focus i
+                background-color: var(--accent-color)
+                color: var(--contrast-color)
+                transform: rotate(180deg)
+
+        .dropdown
+            ul
+                position: static
+                display: none
+                z-index: 99
+                padding: 10px 0
+                margin: 10px 20px
+                background-color: var(--nav-dropdown-background-color)
+                border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%)
+                box-shadow: none
+                transition: all 0.5s ease-in-out
+
+                ul
+                    background-color: rgba(33, 37, 41, 0.1)
+
+            > .dropdown-active
+                display: block
+                background-color: rgba(33, 37, 41, 0.03)
+
+    .mobile-nav-active
+        overflow: hidden
+
+        .mobile-nav-toggle
+            color: #fff
+            position: absolute
+            font-size: 32px
+            top: 15px
+            right: 15px
+            margin-right: 0
+            z-index: 9999
+
+        .navmenu
+            position: fixed
+            overflow: hidden
+            inset: 0
+            background: rgba(33, 37, 41, 0.8)
+            transition: 0.3s
+
+            > ul
+                display: block
+
+/*--------------------------------------------------------------
+ *# Global Footer
+ *--------------------------------------------------------------
+
+.footer
+    /*color: var(--default-color);
+     *background-color: var(--background-color);
+    color: #FFF
+    background-color: #0262A5
+    font-size: 14px
+    position: relative
+
+    .footer-top
+        padding-top: 50px
+
+    .footer-about
+        .logo
+            line-height: 1
+            margin-bottom: 25px
+
+            img
+                max-height: 40px
+                margin-right: 6px
+
+            span
+                /*color: var(--heading-color);
+                color: #FFF
+                font-family: var(--heading-font)
+                font-size: 26px
+                font-weight: 700
+                letter-spacing: 1px
+
+        p
+            font-size: 14px
+            font-family: var(--heading-font)
+
+    .social-links a
+        display: flex
+        align-items: center
+        justify-content: center
+        width: 40px
+        height: 40px
+        border-radius: 50%
+        border: 1px solid color-mix(in srgb, var(--default-color), transparent 50%)
+        font-size: 16px
+        color: color-mix(in srgb, var(--default-color), transparent 0%)
+        margin-right: 10px
+        transition: 0.3s
+
+        &:hover
+            color: var(--accent-color)
+            border-color: var(--accent-color)
+
+    h4
+        color: #FFF
+        font-size: 16px
+        font-weight: bold
+        position: relative
+        padding-bottom: 12px
+
+    h1
+        color: #FFF
+
+    .footer-links
+        margin-bottom: 30px
+        margin-left: auto
+
+        ul
+            list-style: none
+            padding: 0
+            margin: 0
+
+            i
+                padding-right: 2px
+                font-size: 12px
+                line-height: 0
+
+            li
+                padding: 10px 0
+                display: flex
+                align-items: center
+
+                &:first-child
+                    padding-top: 0
+
+            a
+                /*color: color-mix(in srgb, var(--default-color), transparent 30%);
+                color: #FFF
+                display: inline-block
+                line-height: 1
+
+                &:hover
+                    color: var(--accent-color)
+
+    .footer-contact p
+        margin-bottom: 5px
+
+    .copyright
+        padding: 25px 0
+        border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%)
+
+        p
+            margin-bottom: 0
+
+    .credits
+        margin-top: 8px
+        font-size: 13px
+
+/*--------------------------------------------------------------
+ *# Preloader
+ *--------------------------------------------------------------
+
+#preloader
+    position: fixed
+    inset: 0
+    z-index: 9999
+    overflow: hidden
+    background-color: var(--background-color)
+    transition: all 0.6s ease-out
+
+    &:before
+        content: ""
+        position: fixed
+        top: calc(50% - 30px)
+        left: calc(50% - 30px)
+        border: 6px solid var(--accent-color)
+        border-top-color: color-mix(in srgb, var(--accent-color), transparent 90%)
+        border-radius: 50%
+        width: 60px
+        height: 60px
+        animation: animate-preloader 1s linear infinite
+
+@keyframes animate-preloader
+    0%
+        transform: rotate(0deg)
+
+    100%
+        transform: rotate(360deg)
+
+/*--------------------------------------------------------------
+ *# Scroll Top Button
+ *--------------------------------------------------------------
+
+.scroll-top
+    position: fixed
+    visibility: hidden
+    opacity: 0
+    right: 15px
+    bottom: 15px
+    z-index: 99999
+    background-color: var(--accent-color)
+    width: 40px
+    height: 40px
+    border-radius: 4px
+    transition: all 0.4s
+
+    i
+        font-size: 24px
+        color: var(--contrast-color)
+        line-height: 0
+
+    &:hover
+        background-color: color-mix(in srgb, var(--accent-color), transparent 20%)
+        color: var(--contrast-color)
+
+    &.active
+        visibility: visible
+        opacity: 1
+
+/*--------------------------------------------------------------
+ *# Disable aos animation delay on mobile devices
+ *--------------------------------------------------------------
+@media screen and (max-width: 768px)
+    [data-aos-delay]
+        transition-delay: 0 !important
+
+/*--------------------------------------------------------------
+ *# Global Page Titles & Breadcrumbs
+ *--------------------------------------------------------------
+
+.page-title
+    color: var(--default-color)
+    background-color: var(--background-color)
+    position: relative
+
+    .heading
+        padding: 3rem 0
+        min-height: 280px
+        border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%)
+        background-position: center
+        background-size: cover
+        background-repeat: no-repeat
+        background-color: #FDA614
+
+        h1
+            font-size: 38px
+            color: #FFF
+            font-weight: 700
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5)
+
+    nav
+        background-color: color-mix(in srgb, var(--default-color), transparent 96%)
+        padding: 20px 0
+
+        ol
+            display: flex
+            flex-wrap: wrap
+            list-style: none
+            padding: 0
+            margin: 0
+            font-size: 16px
+            font-weight: 400
+
+            li + li
+                padding-left: 10px
+
+                &::before
+                    content: "/"
+                    display: inline-block
+                    padding-right: 10px
+                    color: color-mix(in srgb, var(--default-color), transparent 70%)
+
+/*--------------------------------------------------------------
+ *# Global Sections
+ *--------------------------------------------------------------
+
+section, .section
+    color: var(--default-color)
+    background-color: var(--background-color)
+    padding: 60px 0
+    scroll-margin-top: 120px
+    overflow: clip
+
+    h1, h2, h3, h4, h5, h6
+        font-family: var(--heading-font)
+        font-weight: bold
+        color: #0262A5
+        a
+            color: #0262A5
+            &:hover
+                text-decoration: underline
+    
+    a
+        color: #000
+        font-weight: bold
+
+        &:hover
+            color: color-mix(in srgb, var(--accent-color), transparent 25%)
+            text-decoration: none
+    
+    ul
+        font-style: italic
+        padding-left: 3rem
+
+@media (max-width: 1199px)
+    section, .section
+        scroll-margin-top: 100px
+
+/*--------------------------------------------------------------
+ *# Global Section Titles
+ *--------------------------------------------------------------
+
+.section-title
+    text-align: center
+    padding-bottom: 60px
+    position: relative
+
+    h2
+        font-size: 32px
+        font-weight: 700
+        margin-bottom: 20px
+        padding-bottom: 20px
+        position: relative
+
+        &:after
+            content: ""
+            position: absolute
+            display: block
+            width: 50px
+            height: 3px
+            background: var(--accent-color)
+            left: 0
+            right: 0
+            bottom: 0
+            margin: auto
+
+    p
+        margin-bottom: 0
+
+/*--------------------------------------------------------------
+ *# Hero Section
+ *--------------------------------------------------------------
+
+.hero
+    padding: 0
+
+    .carousel
+        width: 100%
+        height: 65vh
+        padding: 0
+        margin: 0
+        position: relative
+
+    img
+        /*position: absolute;
+         *inset: 0;
+         *display: block;
+        width: 100%
+        height: 100%
+        object-fit: cover
+
+        /*z-index: 1;
+
+    .carousel-item
+        /*position: absolute;
+         *inset: 0;
+        height: 100%
+        justify-content: center
+        align-items: flex-end
+
+    .container
+        background: color-mix(in srgb, var(--surface-color), transparent 10%)
+        position: relative
+        text-align: center
+        padding-top: 30px
+        padding-bottom: 30px
+        margin-bottom: 50px
+        border-top: 4px solid var(--accent-color)
+        z-index: 3
+
+    .caption
+        max-height: 100%
+        color: #FFF
+        font-size: 1.4rem
+        position: relative
+
+        h2
+            font-size: 4rem
+            font-weight: 700
+            color: #FFF
+            margin: 3rem 3rem 1rem 3rem
+            text-shadow: 0 0 2px rgba(0, 0, 0, 0.75)
+            a.programa
+                font-size: 1.2rem
+                text-decoration: none
+                text-transform: uppercase
+                color: inherit
+        p
+            margin: 0 3rem 0 3rem
+
+        &.text-dark
+            h2, p
+                color: #000
+
+    h2
+        margin-bottom: 20px
+
+        /*font-size: 36px;
+         *font-weight: 700;
+
+    .btn-get-started
+        position: absolute
+        bottom: 3rem
+        left: 4rem
+        z-index: 18
+        font-weight: 400
+        font-size: 1.3rem
+        text-transform: uppercase
+        letter-spacing: 1px
+        //display: inline-block
+        padding: 8px 32px
+        transition: 0.3s
+        border-radius: 5px
+        color: var(--contrast-color)
+        background: var(--accent-color)
+        //margin-top: auto
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25)
+
+        &:hover
+            background: color-mix(in srgb, var(--accent-color) 90%, white 15%)
+
+    .carousel-control-prev
+        justify-content: start
+
+    .carousel-control-next
+        justify-content: end
+
+    .carousel-control-next-icon, .carousel-control-prev-icon
+        background: none
+        font-size: 26px
+        line-height: 0
+        background: color-mix(in srgb, var(--default-color), transparent 90%)
+        border-radius: 50px
+        color: var(--contrast-color)
+        transition: 0.3s
+        width: 54px
+        height: 54px
+        display: flex
+        align-items: center
+        justify-content: center
+
+    .carousel-control-prev, .carousel-control-next
+        transition: 0.3s
+        opacity: 0.5
+
+    .carousel-control-prev:focus, .carousel-control-next:focus
+        opacity: 0.5
+
+    .carousel-control-prev:hover, .carousel-control-next:hover
+        opacity: 0.9
+
+    .carousel-control-prev:hover
+        .carousel-control-next-icon, .carousel-control-prev-icon
+            background: var(--accent-color)
+            color: var(--contrast-color)
+
+    .carousel-control-next:hover
+        .carousel-control-next-icon, .carousel-control-prev-icon
+            background: var(--accent-color)
+            color: var(--contrast-color)
+
+    .carousel-indicators li
+        cursor: pointer
+        background: var(--contrast-color)
+        overflow: hidden
+        border: 0
+        width: 12px
+        height: 12px
+        border-radius: 50px
+        opacity: 1
+        transition: 0.3s
+
+        &.active
+            opacity: 1
+            background: var(--accent-color)
+
+@media (max-height: 500px), (max-width: 580px)
+    .hero .carousel
+        min-height: 100vh
+
+@media (max-width: 420px)
+    .hero .caption
+        padding: 2rem
+        font-size: 1.2rem
+
+        h2
+            font-size: 3rem
+
+@media (max-width: 1280px)
+    .hero .caption
+        h2
+            font-size: 2.6rem
+            line-height: 2.6rem
+        p
+            display: none
+
+@media (max-width: 1200px)
+    .hero .container
+        margin-left: 50px
+        margin-right: 50px
+
+@media (max-width: 768px)
+    .hero h2
+        font-size: 30px
+
+@media (min-width: 640px)
+    .hero .carousel-control-prev
+        padding-left: 15px
+
+@media (min-width: 640px)
+    .hero .carousel-control-next
+        padding-right: 15px
+
+/*--------------------------------------------------------------
+ *# Featured Services Section
+ *--------------------------------------------------------------
+
+.featured-services .service-item
+    background-color: var(--surface-color)
+    box-shadow: 0px 0 25px 0 rgba(0, 0, 0, 0.1)
+    padding: 50px 30px
+    transition: all 0.3s ease-in-out
+    height: 100%
+    position: relative
+    z-index: 1
+
+    &:before
+        content: ""
+        position: absolute
+        background: var(--accent-color)
+        inset: 100% 0 0 0
+        transition: all 0.3s
+        z-index: -1
+
+    .icon
+        margin-bottom: 10px
+
+        i
+            color: var(--accent-color)
+            font-size: 36px
+            transition: ease-in-out 0.3s
+
+    h4
+        font-weight: 700
+        margin-bottom: 15px
+        font-size: 20px
+
+        a
+            color: var(--heading-color)
+            transition: ease-in-out 0.3s
+
+    p
+        line-height: 24px
+        font-size: 14px
+        margin-bottom: 0
+        transition: ease-in-out 0.3s
+
+    &:hover
+        h4 a, .icon i, p
+            color: var(--contrast-color)
+
+        &:before
+            background: var(--accent-color)
+            inset: 0
+            border-radius: 0px
+
+/*--------------------------------------------------------------
+ *# Call To Action Section
+ *--------------------------------------------------------------
+
+.call-to-action
+    padding: 80px 0
+    position: relative
+    clip-path: inset(0)
+
+    .container
+        position: relative
+        z-index: 3
+
+    h3
+        font-size: 28px
+        font-weight: 700
+        color: var(--default-color)
+
+    p
+        color: var(--default-color)
+
+    .cta-btn
+        font-family: var(--heading-font)
+        font-weight: 500
+        font-size: 16px
+        letter-spacing: 1px
+        display: inline-block
+        padding: 12px 40px
+        border-radius: 4px
+        transition: 0.3s
+        margin: 10px
+        border: 2px solid var(--contrast-color)
+        color: var(--contrast-color)
+
+        &:hover
+            background: var(--contrast-color)
+            color: var(--accent-color)
+            border: 2px solid var(--accent-color)
+
+/*--------------------------------------------------------------
+ *# About Section
+ *--------------------------------------------------------------
+
+.about
+    .content
+        h3
+            font-size: 1.75rem
+            font-weight: 700
+
+        ul
+            list-style: none
+            padding: 0
+
+            li
+                padding: 10px 0 0 0
+                display: flex
+
+            i
+                color: var(--accent-color)
+                margin-right: 0.5rem
+                line-height: 1.2
+                font-size: 1.25rem
+
+        p:last-child
+            margin-bottom: 0
+
+    .pulsating-play-btn
+        position: absolute
+        left: calc(50% - 47px)
+        top: calc(50% - 47px)
+
+/*--------------------------------------------------------------
+ *# Stats Section
+ *--------------------------------------------------------------
+
+.stats .stats-item
+    background-color: var(--surface-color)
+    box-shadow: 0px 0 30px rgba(0, 0, 0, 0.1)
+    padding: 30px
+
+    i
+        color: var(--accent-color)
+        font-size: 42px
+        line-height: 0
+        margin-right: 20px
+
+    span
+        color: var(--heading-color)
+        font-size: 36px
+        display: block
+        font-weight: 600
+
+    p
+        padding: 0
+        margin: 0
+        font-family: var(--heading-font)
+        font-size: 16px
+
+/*--------------------------------------------------------------
+ *# Features Section
+ *--------------------------------------------------------------
+
+.features
+    .features-image
+        position: relative
+        min-height: 400px
+
+        img
+            position: absolute
+            inset: 0
+            display: block
+            width: 100%
+            height: 100%
+            object-fit: cover
+            z-index: 1
+
+    h3
+        font-size: 28px
+        font-weight: 700
+        margin-bottom: 20px
+        padding-bottom: 20px
+        position: relative
+
+        &:after
+            content: ""
+            background: var(--accent-color)
+            position: absolute
+            display: block
+            width: 50px
+            height: 3px
+            left: 0
+            bottom: 0
+
+    .icon-box
+        margin-top: 50px
+
+        i
+            color: var(--accent-color)
+            background-color: var(--surface-color)
+            display: flex
+            align-items: center
+            justify-content: center
+            margin-right: 25px
+            font-size: 28px
+            width: 56px
+            height: 56px
+            border-radius: 4px
+            line-height: 0
+            box-shadow: 0px 2px 30px rgba(0, 0, 0, 0.1)
+            transition: 0.3s
+
+        &:hover i
+            background-color: var(--accent-color)
+            color: var(--contrast-color)
+
+        h4
+            font-weight: 700
+            margin-bottom: 10px
+            font-size: 18px
+
+            a
+                color: var(--heading-color)
+                transition: 0.3s
+
+                &:hover
+                    color: var(--accent-color)
+
+        p
+            line-height: 24px
+            font-size: 14px
+            margin-bottom: 0
+
+/*--------------------------------------------------------------
+ *# Services Section
+ *--------------------------------------------------------------
+
+.services .service-item
+    text-align: center
+    padding: 20px
+    transition: all ease-in-out 0.3s
+    height: 100%
+
+    .icon
+        background-color: var(--surface-color)
+        color: var(--accent-color)
+        margin: 0 auto
+        width: 80px
+        height: 80px
+        border-radius: 50px
+        display: flex
+        align-items: center
+        justify-content: center
+        margin-bottom: 20px
+        transition: 0.3s
+        font-size: 32px
+        transition: ease-in-out 0.3s
+        box-shadow: 0px 0 25px rgba(0, 0, 0, 0.1)
+
+    h3
+        font-weight: 700
+        margin-bottom: 15px
+        padding-bottom: 15px
+        font-size: 22px
+        transition: 0.3s
+        position: relative
+
+        &:after
+            content: ""
+            position: absolute
+            display: block
+            width: 50px
+            height: 2px
+            background: var(--accent-color)
+            bottom: 0
+            left: calc(50% - 25px)
+
+    p
+        line-height: 24px
+        font-size: 14px
+        margin-bottom: 0
+
+    &:hover
+        .icon
+            box-shadow: 0px 0 40px rgba(0, 0, 0, 0.1)
+
+        h3
+            color: var(--accent-color)
+
+/*--------------------------------------------------------------
+ *# Appointment Section
+ *--------------------------------------------------------------
+
+.appointment .php-email-form
+    width: 100%
+
+    .form-group
+        padding-bottom: 8px
+
+    input, textarea, select
+        color: var(--default-color)
+        background-color: var(--surface-color)
+        border-color: color-mix(in srgb, var(--default-color), transparent 80%)
+        border-radius: 0
+        box-shadow: none
+        font-size: 14px
+        padding: 10px !important
+
+    input:focus, textarea:focus, select:focus
+        border-color: var(--accent-color)
+
+    input::placeholder, textarea::placeholder, select::placeholder
+        color: color-mix(in srgb, var(--default-color), transparent 70%)
+
+    input, select
+        height: 44px
+
+    textarea
+        padding: 10px 12px
+
+    button[type=submit]
+        background: var(--accent-color)
+        border: 0
+        padding: 10px 35px
+        color: #fff
+        transition: 0.4s
+        border-radius: 4px
+
+        &:hover
+            background: color-mix(in srgb, var(--accent-color) 90%, white 15%)
+
+/*--------------------------------------------------------------
+ *# Tabs Section
+ *--------------------------------------------------------------
+
+.tabs
+    overflow: hidden
+
+    .nav-tabs
+        border: 0
+
+    .nav-link
+        border: 0
+        padding: 12px 15px 12px 0
+        transition: 0.3s
+        color: var(--default-color)
+        border-radius: 0
+        border-right: 2px solid color-mix(in srgb, var(--default-color), transparent 90%)
+        font-weight: 600
+        font-size: 15px
+
+        &:hover
+            color: var(--accent-color)
+
+        &.active
+            color: var(--accent-color)
+            border-color: var(--accent-color)
+            background-color: var(--background-color)
+
+    .tab-pane.active
+        animation: fadeIn 0.5s ease-out
+
+    .details
+        h3
+            font-size: 26px
+            font-weight: 600
+            margin-bottom: 20px
+
+        p
+            color: color-mix(in srgb, var(--default-color), transparent 20%)
+
+            &:last-child
+                margin-bottom: 0
+
+@media (max-width: 992px)
+    .tabs .nav-link
+        border: 0
+        padding: 15px
+
+        &.active
+            color: var(--accent-color)
+            background: var(--accent-color)
+
+/*--------------------------------------------------------------
+ *# Testimonials Section
+ *--------------------------------------------------------------
+
+.testimonials
+    .testimonials-carousel, .testimonials-slider
+        overflow: hidden
+
+    .testimonial-item
+        box-sizing: content-box
+        min-height: 320px
+
+        .testimonial-img
+            width: 90px
+            border-radius: 50%
+            margin: -40px 0 0 40px
+            position: relative
+            z-index: 2
+            border: 6px solid var(--background-color)
+
+        h3
+            font-size: 18px
+            font-weight: bold
+            margin: 10px 0 5px 45px
+
+        h4
+            font-size: 14px
+            color: color-mix(in srgb, var(--default-color), transparent 20%)
+            margin: 0 0 0 45px
+
+        .quote-icon-left, .quote-icon-right
+            color: color-mix(in srgb, var(--accent-color), transparent 50%)
+            font-size: 26px
+            line-height: 0
+
+        .quote-icon-left
+            display: inline-block
+            left: -5px
+            position: relative
+
+        .quote-icon-right
+            display: inline-block
+            right: -5px
+            position: relative
+            top: 10px
+            transform: scale(-1, -1)
+
+        p
+            font-style: italic
+            margin: 0 15px 0 15px
+            padding: 20px 20px 60px 20px
+            background: color-mix(in srgb, var(--default-color), transparent 97%)
+            position: relative
+            border-radius: 6px
+            position: relative
+            z-index: 1
+
+    .swiper-wrapper
+        height: auto
+
+    .swiper-pagination
+        margin-top: 20px
+        position: relative
+
+        .swiper-pagination-bullet
+            width: 12px
+            height: 12px
+            background-color: var(--background-color)
+            opacity: 1
+            border: 1px solid var(--accent-color)
+
+        .swiper-pagination-bullet-active
+            background-color: var(--accent-color)
+
+/*--------------------------------------------------------------
+ *# Doctors Section
+ *--------------------------------------------------------------
+
+.doctors .team-member
+    background-color: var(--surface-color)
+    overflow: hidden
+    border-radius: 5px
+    box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1)
+    height: 100%
+
+    .member-img
+        position: relative
+        overflow: hidden
+
+    .social
+        position: absolute
+        left: 0
+        bottom: 30px
+        right: 0
+        opacity: 0
+        transition: ease-in-out 0.3s
+        text-align: center
+
+        a
+            background: color-mix(in srgb, var(--contrast-color), transparent 25%)
+            color: color-mix(in srgb, var(--default-color), transparent 20%)
+            margin: 0 3px
+            border-radius: 4px
+            width: 36px
+            height: 36px
+            transition: ease-in-out 0.3s
+            display: inline-flex
+            justify-content: center
+            align-items: center
+
+            &:hover
+                color: var(--contrast-color)
+                background: var(--accent-color)
+
+        i
+            font-size: 18px
+            line-height: 0
+
+    .member-info
+        padding: 25px 15px
+
+        h4
+            font-weight: 700
+            margin-bottom: 5px
+            font-size: 18px
+
+        span
+            display: block
+            font-size: 13px
+            font-weight: 400
+            color: color-mix(in srgb, var(--default-color), transparent 40%)
+
+    &:hover .social
+        opacity: 1
+        bottom: 15px
+
+/*--------------------------------------------------------------
+ *# Gallery Section
+ *--------------------------------------------------------------
+
+.gallery
+    overflow: hidden
+
+    .swiper-wrapper
+        height: auto
+
+    .swiper-pagination
+        margin-top: 20px
+        position: relative
+
+        .swiper-pagination-bullet
+            background-color: var(--background-color)
+            border: 1px solid var(--accent-color)
+            width: 12px
+            height: 12px
+            opacity: 1
+
+        .swiper-pagination-bullet-active
+            background-color: var(--accent-color)
+
+    .swiper-slide-active
+        text-align: center
+
+@media (min-width: 992px)
+    .gallery
+        .swiper-wrapper
+            padding: 40px 0
+
+        .swiper-slide-active
+            background: var(--background-color)
+            border: 6px solid var(--accent-color)
+            padding: 4px
+            z-index: 1
+            transform: scale(1.2)
+            transition: none
+
+/*--------------------------------------------------------------
+ *# Pricing Section
+ *--------------------------------------------------------------
+
+.pricing
+    .pricing-item
+        background-color: var(--surface-color)
+        box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1)
+        padding: 20px
+        text-align: center
+        border-radius: 5px
+        position: relative
+        overflow: hidden
+
+        h3
+            font-weight: 400
+            margin: -20px -20px 20px -20px
+            padding: 20px 15px
+            font-size: 16px
+            font-weight: 600
+            color: color-mix(in srgb, var(--default-color), transparent 20%)
+            background: color-mix(in srgb, var(--default-color), transparent 95%)
+
+        h4
+            font-size: 36px
+            font-weight: 600
+            font-family: var(--heading-font)
+
+            sup
+                font-size: 20px
+                top: -15px
+                left: -3px
+
+            span
+                color: color-mix(in srgb, var(--default-color), transparent 40%)
+                font-size: 16px
+                font-weight: 300
+
+        ul
+            padding: 15px 0
+            list-style: none
+            text-align: center
+            line-height: 20px
+            font-size: 14px
+
+            li
+                padding-bottom: 16px
+
+            i
+                color: var(--accent-color)
+                font-size: 18px
+                padding-right: 4px
+
+            .na
+                color: color-mix(in srgb, var(--default-color), transparent 40%)
+                text-decoration: line-through
+
+    .btn-wrap
+        background: color-mix(in srgb, var(--default-color), transparent 95%)
+        margin: 0 -20px -20px -20px
+        padding: 20px 15px
+        text-align: center
+
+    .btn-buy
+        background: var(--accent-color)
+        color: var(--contrast-color)
+        display: inline-block
+        padding: 8px 35px 10px 35px
+        border-radius: 4px
+        transition: none
+        font-size: 14px
+        font-weight: 400
+        font-family: var(--heading-font)
+        font-weight: 600
+        transition: 0.3s
+
+        &:hover
+            background: color-mix(in srgb, var(--accent-color), transparent 20%)
+
+    .featured h3
+        background: var(--accent-color)
+        color: var(--contrast-color)
+
+    .advanced
+        background: var(--accent-color)
+        color: var(--contrast-color)
+        width: 200px
+        position: absolute
+        top: 18px
+        right: -68px
+        transform: rotate(45deg)
+        z-index: 1
+        font-size: 14px
+        padding: 1px 0 3px 0
+
+/*--------------------------------------------------------------
+ *# Faq Section
+ *--------------------------------------------------------------
+
+.faq .faq-container
+    .faq-item
+        background-color: var(--surface-color)
+        position: relative
+        padding: 20px
+        margin-bottom: 15px
+        border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%)
+        border-radius: 5px
+        overflow: hidden
+
+        &:last-child
+            margin-bottom: 0
+
+        h3
+            font-weight: 600
+            font-size: 16px
+            line-height: 24px
+            margin: 0 30px 0 0
+            transition: 0.3s
+            cursor: pointer
+            display: flex
+            align-items: center
+
+            .num
+                color: var(--accent-color)
+                padding-right: 5px
+
+            &:hover
+                color: var(--accent-color)
+
+        .faq-content
+            display: grid
+            grid-template-rows: 0fr
+            transition: 0.3s ease-in-out
+            visibility: hidden
+            opacity: 0
+
+            p
+                margin-bottom: 0
+                overflow: hidden
+
+        .faq-toggle
+            position: absolute
+            top: 20px
+            right: 20px
+            font-size: 16px
+            line-height: 0
+            transition: 0.3s
+            cursor: pointer
+
+            &:hover
+                color: var(--accent-color)
+
+    .faq-active
+        border-color: var(--accent-color)
+
+        h3
+            color: var(--accent-color)
+
+        .faq-content
+            grid-template-rows: 1fr
+            visibility: visible
+            opacity: 1
+            padding-top: 10px
+
+        .faq-toggle
+            transform: rotate(90deg)
+            color: var(--accent-color)
+
+/*--------------------------------------------------------------
+ *# Contact Section
+ *--------------------------------------------------------------
+
+.wpcf7-form-control-wrap
+    width: 100%
+    display: block
+
+textarea.form-control
+    min-height: calc(1.5em + .25rem + calc(var(--bs-border-width) * 2))
+
+.contact
+    .info-item
+        background-color: var(--surface-color)
+        box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1)
+        padding: 24px 0 30px 0
+
+        i
+            color: var(--accent-color)
+            width: 56px
+            height: 56px
+            font-size: 24px
+            display: flex
+            justify-content: center
+            align-items: center
+            transition: all 0.3s ease-in-out
+            border-radius: 50%
+            border: 2px dotted color-mix(in srgb, var(--accent-color), transparent 40%)
+
+        h3
+            font-size: 20px
+            color: color-mix(in srgb, var(--default-color), transparent 20%)
+            font-size: 18px
+            font-weight: 700
+            margin: 10px 0
+
+        p
+            padding: 0
+            margin-bottom: 0
+            font-size: 14px
+
+    .php-email-form
+        background-color: var(--surface-color)
+        box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1)
+        height: 100%
+        padding: 30px
+
+        input
+            &[type=text], &[type=email]
+                font-size: 14px
+                padding: 10px 15px
+                box-shadow: none
+                border-radius: 0
+                color: var(--default-color)
+                background-color: var(--surface-color)
+                border-color: color-mix(in srgb, var(--default-color), transparent 80%)
+
+        textarea
+            font-size: 14px
+            padding: 10px 15px
+            box-shadow: none
+            border-radius: 0
+            color: var(--default-color)
+            background-color: var(--surface-color)
+            border-color: color-mix(in srgb, var(--default-color), transparent 80%)
+
+        input
+            &[type=text]:focus, &[type=email]:focus
+                border-color: var(--accent-color)
+
+        textarea:focus
+            border-color: var(--accent-color)
+
+        input
+            &[type=text]::placeholder, &[type=email]::placeholder
+                color: color-mix(in srgb, var(--default-color), transparent 70%)
+
+        textarea::placeholder
+            color: color-mix(in srgb, var(--default-color), transparent 70%)
+
+        button[type=submit]
+            color: var(--contrast-color)
+            background: var(--accent-color)
+            border: 0
+            padding: 10px 30px
+            transition: 0.4s
+            border-radius: 4px
+
+            &:hover
+                background: color-mix(in srgb, var(--accent-color), transparent 20%)
+
+@media (max-width: 575px)
+    .contact .php-email-form
+        padding: 20px
+
+/*--------------------------------------------------------------
+ *# Service Details Section
+ *--------------------------------------------------------------
+
+.service-details
+    .services-list
+        background-color: var(--surface-color)
+        padding: 10px 30px
+        border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%)
+        margin-bottom: 20px
+
+        a
+            display: block
+            line-height: 1
+            padding: 8px 0 8px 15px
+            border-left: 3px solid color-mix(in srgb, var(--default-color), transparent 70%)
+            margin: 20px 0
+            color: color-mix(in srgb, var(--default-color), transparent 20%)
+            transition: 0.3s
+
+            &.active
+                color: var(--heading-color)
+                font-weight: 700
+                border-color: var(--accent-color)
+
+            &:hover
+                border-color: var(--accent-color)
+
+    .services-img
+        margin-bottom: 20px
+
+    h3
+        font-size: 26px
+        font-weight: 700
+
+    h4
+        font-size: 20px
+        font-weight: 700
+
+    p
+        font-size: 15px
+
+    ul
+        list-style: none
+        padding: 0
+        font-size: 15px
+
+        li
+            padding: 5px 0
+            display: flex
+            align-items: center
+
+        i
+            font-size: 20px
+            margin-right: 8px
+            color: var(--accent-color)
+
+/*--------------------------------------------------------------
+ *# Starter Section Section
+ *--------------------------------------------------------------
+
+.starter-section
+    /* Add your styles here

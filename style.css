@@ -1,0 +1,23 @@
+/*
+Theme Name: Servidor2025
+Theme URI: 
+Description: Custom theme for Entre Nos
+Author: 
+Author URI: 
+Version: 1.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: servidor2025
+Tags: custom
+*/
+
+/* Import the main CSS file */
+@import url('assets/css/servidor.css');
+@import url('assets/css/custom.css');
+
+/* 
+This is the main style sheet for your WordPress theme. 
+WordPress reads the theme metadata from the comments at the top.
+All primary styles should be placed in the imported main.css file.
+You can add overrides or WordPress-specific styles here as needed.
+*/
